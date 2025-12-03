@@ -57,3 +57,35 @@ Usando o **Padrão Adapter**, escreva um programa que:
 4. [cite_start]Demonstre o funcionamento correto através do método de teste `testPPay` [cite: 102-103].
 
 ---
+
+## 🧩 Estrutura da Solução
+
+- **Código Legado (Base):**
+  - `MPay.java` e `PPay.java`: Interfaces incompatíveis dos dois sistemas.
+  - `MpayImpl.java`: Implementação concreta do sistema antigo.
+
+- `PPayAdapter.java`
+  Classe Adapter responsável por:
+  - Implementar a interface `PPay` (o que o novo sistema espera).
+  - Receber uma instância de `MPay` (o dado que já temos).
+  - Converter os tipos de dados e formatos "on the fly" (ex: juntar Mês e Ano).
+
+- `Main.java`
+  Classe principal que:
+  - Cria um objeto do sistema antigo (`MPay`).
+  - Encapsula ele no Adapter.
+  - Executa o método `testPPay` para provar a compatibilidade.
+
+---
+
+## 🧠 Documentação do Uso de IA e Ajustes
+
+1. **Geração de Código (IA)**
+   - **Prompt:** "Execute o que foi pedido no enunciado dessa questão, seguindo os passos que foram dados, vou liberar os aquivos que foram repassados para resolver a questão, lembrando que quero passo a passo e com explicações para estudar."
+   - **Contribuição da IA:** A IA gerou a estrutura correta da classe Adapter, implementando todos os métodos da interface `PPay` e criando o construtor para receber o `MPay`.
+    - **Ajustes Manuais:** Pequenas correções na formatação e nomenclatura para aderir aos padrões do projeto.
+
+## 📚 Prompts utilizados
+
+- "Execute o que foi pedido no enunciado dessa questão, seguindo os passos que foram dados, vou liberar os aquivos que foram repassados para resolver a questão, lembrando que quero passo a passo e com explicações para estudar."
+- "Me explique por que colocou mes e ano separados no adapter."
